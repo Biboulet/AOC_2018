@@ -1,5 +1,5 @@
 use std::{
-    collections::{HashMap, HashSet},
+    collections::HashSet,
     slice::Iter,
     usize,
 };
@@ -7,47 +7,44 @@ use std::{
 advent_of_code::solution!(16);
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum Opcode {
-    addr,
-    addi,
-    mulr,
-    muli,
-    banr,
-    bani,
-    borr,
-    bori,
-    setr,
-    seti,
-    gtir,
-    gtri,
-    gtrr,
-    eqir,
-    eqri,
-    eqrr,
+    Addr,
+    Addi,
+    Mulr,
+    Muli,
+    Banr,
+    Bani,
+    Borr,
+    Bori,
+    Setr,
+    Seti,
+    Gtir,
+    Gtri,
+    Gtrr,
+    Eqir,
+    Eqri,
+    Eqrr,
 }
 impl Opcode {
     pub fn iterator() -> Iter<'static, Opcode> {
         static OPCODES: [Opcode; 16] = [
-            Opcode::addr,
-            Opcode::addi,
-            Opcode::mulr,
-            Opcode::muli,
-            Opcode::banr,
-            Opcode::bani,
-            Opcode::borr,
-            Opcode::bori,
-            Opcode::setr,
-            Opcode::seti,
-            Opcode::gtir,
-            Opcode::gtri,
-            Opcode::gtrr,
-            Opcode::eqir,
-            Opcode::eqri,
-            Opcode::eqrr,
+            Opcode::Addr,
+            Opcode::Addi,
+            Opcode::Mulr,
+            Opcode::Muli,
+            Opcode::Banr,
+            Opcode::Bani,
+            Opcode::Borr,
+            Opcode::Bori,
+            Opcode::Setr,
+            Opcode::Seti,
+            Opcode::Gtir,
+            Opcode::Gtri,
+            Opcode::Gtrr,
+            Opcode::Eqir,
+            Opcode::Eqri,
+            Opcode::Eqrr,
         ];
         OPCODES.iter()
-    }
-    pub fn from_usize(i: usize) -> Opcode {
-        return **Opcode::iterator().collect::<Vec<&Opcode>>().get(i).unwrap();
     }
 }
 #[derive(Clone, Copy, Debug)]
@@ -59,73 +56,73 @@ struct Instruction {
 }
 impl Instruction {
     pub fn new(input: [usize; 4]) -> Self {
-        return Instruction {
+        Instruction {
             opcode_num: input[0],
             input_a: input[1],
             input_b: input[2],
             output: input[3],
-        };
+        }
     }
 
     pub fn run_instruction(&self, input_array: &[usize; 4], opcode: &Opcode) -> [usize; 4] {
-        let mut new_array = input_array.clone();
+        let mut new_array = *input_array;
         match opcode {
-            Opcode::addr => {
+            Opcode::Addr => {
                 new_array[self.output] = new_array[self.input_a] + new_array[self.input_b];
             }
-            Opcode::addi => {
+            Opcode::Addi => {
                 new_array[self.output] = new_array[self.input_a] + self.input_b;
             }
-            Opcode::mulr => {
+            Opcode::Mulr => {
                 new_array[self.output] = new_array[self.input_a] * new_array[self.input_b];
             }
-            Opcode::muli => {
+            Opcode::Muli => {
                 new_array[self.output] = new_array[self.input_a] * self.input_b;
             }
-            Opcode::banr => {
+            Opcode::Banr => {
                 new_array[self.output] = new_array[self.input_a] & new_array[self.input_b];
             }
-            Opcode::bani => {
+            Opcode::Bani => {
                 new_array[self.output] = new_array[self.input_a] & self.input_b;
             }
-            Opcode::borr => {
+            Opcode::Borr => {
                 new_array[self.output] = new_array[self.input_a] | new_array[self.input_b];
             }
-            Opcode::bori => {
+            Opcode::Bori => {
                 new_array[self.output] = new_array[self.input_a] | self.input_b;
             }
-            Opcode::setr => {
+            Opcode::Setr => {
                 new_array[self.output] = new_array[self.input_a];
             }
-            Opcode::seti => {
+            Opcode::Seti => {
                 new_array[self.output] = self.input_a;
             }
-            Opcode::gtir => {
+            Opcode::Gtir => {
                 new_array[self.output] = (self.input_a > new_array[self.input_b]) as usize;
             }
-            Opcode::gtri => {
+            Opcode::Gtri => {
                 new_array[self.output] = (new_array[self.input_a] > self.input_b) as usize;
             }
-            Opcode::gtrr => {
+            Opcode::Gtrr => {
                 new_array[self.output] =
                     (new_array[self.input_a] > new_array[self.input_b]) as usize;
             }
-            Opcode::eqir => {
+            Opcode::Eqir => {
                 new_array[self.output] = (self.input_a == new_array[self.input_b]) as usize;
             }
-            Opcode::eqri => {
+            Opcode::Eqri => {
                 new_array[self.output] = (new_array[self.input_a] == self.input_b) as usize;
             }
-            Opcode::eqrr => {
+            Opcode::Eqrr => {
                 new_array[self.output] =
                     (new_array[self.input_a] == new_array[self.input_b]) as usize;
             }
         }
-        return new_array;
+        new_array
     }
 }
 pub fn part_one(input: &str) -> Option<u32> {
-    let (samples, instructions) = parse_input(input);
+    let (samples, _) = parse_input(input);
     Some(
         samples
             .iter()
@@ -137,6 +134,7 @@ pub fn part_two(input: &str) -> Option<usize> {
     let (samples, instructions) = parse_input(input);
     let conversion_table: Vec<Opcode> = compute_conversion_table(samples);
     Some(compute_instructions(instructions, conversion_table)[0])
+    
 }
 
 fn compute_instructions(
@@ -153,20 +151,17 @@ fn compute_instructions(
 
 fn compute_conversion_table(samples: Vec<([usize; 4], Instruction, [usize; 4])>) -> Vec<Opcode> {
     let mut all_valid_matches_for_opcode: Vec<HashSet<Opcode>> = (0..16)
-        .into_iter()
-        .map(|curr_opcode: usize| Opcode::iterator().map(|a| *a).collect::<HashSet<Opcode>>())
+        .map(|_curr_opcode: usize| Opcode::iterator().copied().collect::<HashSet<Opcode>>())
         .collect();
 
     //1er guess depuis les samples
     for curr_sample in samples {
         let matching_opcode: HashSet<Opcode> = get_all_valid_opcode(&curr_sample)
-            .iter()
-            .map(|a| *a)
+            .iter().copied()
             .collect();
         all_valid_matches_for_opcode[curr_sample.1.opcode_num] = all_valid_matches_for_opcode
             [curr_sample.1.opcode_num]
-            .intersection(&matching_opcode)
-            .map(|a| *a)
+            .intersection(&matching_opcode).copied()
             .collect();
     }
     //2ème en éliminant les opcodes déjà trouvés
@@ -181,9 +176,9 @@ fn compute_conversion_table(samples: Vec<([usize; 4], Instruction, [usize; 4])>)
             .iter()
             .map(|set| {
                 if set.len() != 1 {
-                    return set.difference(&opcode_found).map(|a| *a).collect();
+                    return set.difference(&opcode_found).copied().collect();
                 }
-                return set.clone();
+                set.clone()
             })
             .collect::<Vec<HashSet<Opcode>>>();
 
@@ -202,12 +197,12 @@ fn compute_conversion_table(samples: Vec<([usize; 4], Instruction, [usize; 4])>)
 
 fn get_all_valid_opcode(curr_sample: &([usize; 4], Instruction, [usize; 4])) -> Vec<Opcode> {
     let (input, inst, output) = curr_sample;
-    return Opcode::iterator().fold(Vec::<Opcode>::new(), |mut valid_opcode, curr_opcode| {
+    Opcode::iterator().fold(Vec::<Opcode>::new(), |mut valid_opcode, curr_opcode| {
         if inst.run_instruction(input, curr_opcode) == *output {
             valid_opcode.push(*curr_opcode);
         }
-        return valid_opcode;
-    });
+        valid_opcode
+    })
 }
 
 fn parse_input(input: &str) -> (Vec<([usize; 4], Instruction, [usize; 4])>, Vec<[usize; 4]>) {
@@ -226,15 +221,15 @@ fn parse_input(input: &str) -> (Vec<([usize; 4], Instruction, [usize; 4])>, Vec<
         .map(parse_line)
         .collect();
 
-    return (samples, test_part);
+    (samples, test_part)
 }
 fn parse_sample(input: &str) -> ([usize; 4], Instruction, [usize; 4]) {
     let mut args = input.split("\r\n");
-    return (
+    (
         parse_line(args.next().unwrap()),
         Instruction::new(parse_line(args.next().unwrap())),
         parse_line(args.next().unwrap()),
-    );
+    )
 }
 
 fn parse_line(line: &str) -> [usize; 4] {
@@ -242,10 +237,10 @@ fn parse_line(line: &str) -> [usize; 4] {
         .trim_start_matches("Before: [")
         .trim_start_matches("After:  [")
         .trim_end_matches(']')
-        .replace(",", "")
-        .split(" ")
+        .replace(',', "")
+        .split(' ')
         .map(|ele| ele.parse().unwrap())
         .collect();
 
-    return [args[0], args[1], args[2], args[3]];
+    [args[0], args[1], args[2], args[3]]
 }
